@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.mattflaps.media-now-playing",
+  "name": "Media Now Playing",
+  "version": "1.0.0",
+  "author": "mattflaps",
+  "license": "MIT",
+  "description": "One bar icon for Plex, Silo and Jellyfin: who is streaming what, and whether each server is up.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "MediaWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Media Now Playing",
+    "description": "Active streams on your Plex, Silo and Jellyfin servers, with each server's status.",
+    "category": "Media",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "plexUrl": "",
+      "plexWebUrl": "",
+      "plexTokenFile": "~/.config/omarchy/plex-token",
+      "siloUrl": "",
+      "siloWebUrl": "",
+      "siloTokenFile": "~/.config/omarchy/silo-token",
+      "jellyfinUrl": "",
+      "jellyfinWebUrl": "",
+      "jellyfinTokenFile": "~/.config/omarchy/jellyfin-token",
+      "refreshIntervalSec": 30,
+      "hideWhenIdle": false
+    },
+    "schema": [
+      { "key": "plexUrl", "type": "string", "label": "Plex server URL", "defaultValue": "",
+        "description": "e.g. http://192.168.1.10:32400. Empty turns Plex off." },
+      { "key": "plexWebUrl", "type": "string", "label": "Plex web URL", "defaultValue": "",
+        "description": "Page opened for Plex. Empty means https://app.plex.tv/desktop." },
+      { "key": "plexTokenFile", "type": "path", "label": "Plex token file", "defaultValue": "~/.config/omarchy/plex-token",
+        "description": "File with your X-Plex-Token on its first line (chmod 600)." },
+      { "key": "siloUrl", "type": "string", "label": "Silo server URL", "defaultValue": "",
+        "description": "e.g. http://192.168.1.10:8070. Empty turns Silo off." },
+      { "key": "siloWebUrl", "type": "string", "label": "Silo web URL", "defaultValue": "",
+        "description": "Page opened for Silo. Empty means the server URL." },
+      { "key": "siloTokenFile", "type": "path", "label": "Silo API key file", "defaultValue": "~/.config/omarchy/silo-token",
+        "description": "File with a Silo admin API key (sa_…) on its first line (chmod 600)." },
+      { "key": "jellyfinUrl", "type": "string", "label": "Jellyfin server URL", "defaultValue": "",
+        "description": "e.g. http://192.168.1.10:8096. Empty turns Jellyfin off." },
+      { "key": "jellyfinWebUrl", "type": "string", "label": "Jellyfin web URL", "defaultValue": "",
+        "description": "Page opened for Jellyfin. Empty means the server URL + /web/." },
+      { "key": "jellyfinTokenFile", "type": "path", "label": "Jellyfin API key file", "defaultValue": "~/.config/omarchy/jellyfin-token",
+        "description": "File with a Jellyfin API key (Dashboard → API Keys) on its first line (chmod 600)." },
+      { "key": "refreshIntervalSec", "type": "integer", "label": "Refresh interval (seconds)", "min": 5, "max": 3600, "step": 5,
+        "defaultValue": 30, "description": "How often the bar checks each server. While the panel is open it checks every 5 seconds." },
+      { "key": "hideWhenIdle", "type": "boolean", "label": "Hide when nothing is playing", "defaultValue": false }
+    ]
+  }
+}
